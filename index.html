@@ -1,0 +1,856 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECC Lab Experiment</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 25px;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    color: #1d4ed8;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.input-row {
+    display: flex;
+    gap: 12px;
+}
+
+.input-row > div {
+    flex: 1;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+.output {
+    background: #f8fafc;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #dbe5ec;
+    padding: 13px;
+    text-align: left;
+}
+
+th:first-child {
+    background: #1e293b;
+    color: white;
+}
+
+th:nth-child(2) {
+    background: #0f828c;
+    color: white;
+}
+
+th:nth-child(3) {
+    background: #cc5139;
+    color: white;
+}
+
+tr:last-child {
+    background: #f1f5f9;
+}
+
+.success {
+    color: #21845a;
+    font-weight: bold;
+}
+
+.failure {
+    color: #d94835;
+    font-weight: bold;
+}
+
+.note {
+    color: #64748b;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.formula {
+    background: #eff6ff;
+    padding: 13px;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #64748b;
+}
+
+@media(max-width:650px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    th, td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Elliptic Curve Cryptography</h1>
+    <p>Modified ECC Point Addition and Encryption / Decryption</p>
+    <p>Standard ECC vs Modified ECC</p>
+</header>
+
+
+<!-- ================================= -->
+<!-- PART A -->
+<!-- ================================= -->
+
+<div class="card">
+
+<h2>Part A: Modified ECC Point Addition</h2>
+
+<p>Compare Standard and Modified ECC point addition.</p>
+
+<div class="formula">
+    <b>Standard Slope:</b><br>
+    λ = (y2 - y1) / (x2 - x1) mod p
+</div>
+
+<div class="formula">
+    <b>Modified Slope:</b><br>
+    λ' = (y2 - y1 + 1) × (x2 - x1) mod p
+</div>
+
+<label>Prime Number (p)</label>
+<input type="number" id="pA" value="17">
+
+<label>Curve Parameter (a)</label>
+<input type="number" id="aA" value="2">
+
+<label>Curve Parameter (b)</label>
+<input type="number" id="bA" value="2">
+
+<label>Point P (x1, y1)</label>
+<div class="input-row">
+    <div><input type="number" id="x1" value="5"></div>
+    <div><input type="number" id="y1" value="1"></div>
+</div>
+
+<label>Point Q (x2, y2)</label>
+<div class="input-row">
+    <div><input type="number" id="x2" value="6"></div>
+    <div><input type="number" id="y2" value="3"></div>
+</div>
+
+<button onclick="runPartA()">
+    Calculate Point Addition
+</button>
+
+<div class="output" id="outputA">
+    Part A results will appear here.
+</div>
+
+</div>
+
+
+<!-- ================================= -->
+<!-- PART B -->
+<!-- ================================= -->
+
+<div class="card">
+
+<h2>Part B: ECC Encryption and Decryption</h2>
+
+<p>Compare Standard ECC and Modified ECC encryption.</p>
+
+<label>Prime Number (p)</label>
+<input type="number" id="pB" value="17">
+
+<label>Curve Parameter (a)</label>
+<input type="number" id="aB" value="2">
+
+<label>Curve Parameter (b)</label>
+<input type="number" id="bB" value="2">
+
+<label>Generator Point G (x, y)</label>
+<div class="input-row">
+    <div><input type="number" id="gx" value="5"></div>
+    <div><input type="number" id="gy" value="1"></div>
+</div>
+
+<label>Receiver Private Key (dB)</label>
+<input type="number" id="dB" value="3">
+
+<label>Sender Random Key (k)</label>
+<input type="number" id="k" value="2">
+
+<label>Message Point M (x, y)</label>
+<div class="input-row">
+    <div><input type="number" id="mx" value="10"></div>
+    <div><input type="number" id="my" value="6"></div>
+</div>
+
+<button onclick="runPartB()">
+    Encrypt & Decrypt
+</button>
+
+<div class="output" id="outputB">
+    Encryption and decryption results will appear here.
+</div>
+
+</div>
+
+<footer>
+    ECC Cryptography Lab Experiment
+</footer>
+
+</div>
+
+
+<script>
+
+// ======================================
+// BASIC MODULAR ARITHMETIC
+// ======================================
+
+function mod(n, p) {
+    return ((n % p) + p) % p;
+}
+
+
+// Prime validation
+function isPrime(p) {
+
+    if (!Number.isInteger(p) || p < 2) return false;
+
+    for (let i = 2; i * i <= p; i++) {
+        if (p % i === 0) return false;
+    }
+
+    return true;
+}
+
+
+// Modular inverse
+function inverse(n, p) {
+
+    n = mod(n, p);
+
+    for (let i = 1; i < p; i++) {
+        if (mod(n * i, p) === 1) return i;
+    }
+
+    throw new Error("Modular inverse does not exist.");
+}
+
+
+// ======================================
+// CHECK POINT ON CURVE
+// ======================================
+
+function isOnCurve(P, p, a, b) {
+
+    if (P === null) return true;
+
+    let [x, y] = P;
+
+    return mod(
+        y * y - (x * x * x + a * x + b), p
+    ) === 0;
+}
+
+
+// ======================================
+// STANDARD ECC POINT ADDITION
+// ======================================
+
+function add(P, Q, p, a) {
+
+    if (P === null) return Q;
+    if (Q === null) return P;
+
+    let [x1, y1] = P;
+    let [x2, y2] = Q;
+
+    if (x1 === x2 && mod(y1 + y2, p) === 0) {
+        return null;
+    }
+
+    let lambda;
+
+    if (x1 === x2 && y1 === y2) {
+
+        if (y1 === 0) return null;
+
+        lambda = mod(
+            (3 * x1 * x1 + a) *
+            inverse(2 * y1, p), p
+        );
+
+    } else {
+
+        lambda = mod(
+            (y2 - y1) *
+            inverse(x2 - x1, p), p
+        );
+    }
+
+    let x3 = mod(lambda * lambda - x1 - x2, p);
+
+    let y3 = mod(lambda * (x1 - x3) - y1, p);
+
+    return [x3, y3];
+}
+
+
+// ======================================
+// MODIFIED ECC POINT ADDITION
+// ======================================
+
+function modifiedAdd(P, Q, p, a) {
+
+    if (P === null) return Q;
+    if (Q === null) return P;
+
+    let [x1, y1] = P;
+    let [x2, y2] = Q;
+
+    if (x1 === x2 && mod(y1 + y2, p) === 0) {
+        return null;
+    }
+
+    let lambda;
+
+    // Point doubling remains standard
+    if (x1 === x2 && y1 === y2) {
+
+        if (y1 === 0) return null;
+
+        lambda = mod(
+            (3 * x1 * x1 + a) *
+            inverse(2 * y1, p), p
+        );
+
+    } else {
+
+        // Modified slope
+        lambda = mod(
+            (y2 - y1 + 1) * (x2 - x1), p
+        );
+    }
+
+    let x3 = mod(lambda * lambda - x1 - x2, p);
+
+    let y3 = mod(lambda * (x1 - x3) - y1, p);
+
+    return [x3, y3];
+}
+
+
+// ======================================
+// SCALAR MULTIPLICATION
+// ======================================
+
+function multiply(n, P, p, a, operation = add) {
+
+    let result = null;
+    let current = P;
+
+    while (n > 0) {
+
+        if (n % 2 === 1) {
+            result = operation(result, current, p, a);
+        }
+
+        current = operation(current, current, p, a);
+
+        n = Math.floor(n / 2);
+    }
+
+    return result;
+}
+
+
+// ======================================
+// POINT NEGATION AND SUBTRACTION
+// ======================================
+
+function negate(P, p) {
+
+    if (P === null) return null;
+
+    return [P[0], mod(-P[1], p)];
+}
+
+
+function subtract(P, Q, p, a, operation = add) {
+
+    return operation(P, negate(Q, p), p, a);
+}
+
+
+// ======================================
+// DISPLAY POINT
+// ======================================
+
+function point(P) {
+
+    if (P === null) {
+        return "O (Point at Infinity)";
+    }
+
+    return "(" + P[0] + ", " + P[1] + ")";
+}
+
+
+function samePoint(P, Q) {
+    return JSON.stringify(P) === JSON.stringify(Q);
+}
+
+
+// ======================================
+// PART A: STANDARD VS MODIFIED
+// ======================================
+
+function runPartA() {
+
+    try {
+
+        let p = Number(document.getElementById("pA").value);
+        let a = Number(document.getElementById("aA").value);
+        let b = Number(document.getElementById("bA").value);
+
+        let P = [
+            Number(document.getElementById("x1").value),
+            Number(document.getElementById("y1").value)
+        ];
+
+        let Q = [
+            Number(document.getElementById("x2").value),
+            Number(document.getElementById("y2").value)
+        ];
+
+        if (!isPrime(p)) {
+            throw new Error("Enter a valid prime number.");
+        }
+
+        if (!isOnCurve(P, p, a, b) ||
+            !isOnCurve(Q, p, a, b)) {
+            throw new Error("P and Q must belong to the selected curve.");
+        }
+
+        let standard = add(P, Q, p, a);
+        let modified = modifiedAdd(P, Q, p, a);
+
+        let standardSlope;
+        let modifiedSlope;
+
+        if (P[0] === Q[0] && P[1] === Q[1]) {
+
+            if (P[1] === 0) {
+                standardSlope = "Undefined";
+                modifiedSlope = "Undefined";
+            } else {
+
+                standardSlope = mod(
+                    (3 * P[0] * P[0] + a) *
+                    inverse(2 * P[1], p), p
+                );
+
+                modifiedSlope = standardSlope;
+            }
+
+        } else if (P[0] === Q[0]) {
+
+            standardSlope = "Undefined";
+            modifiedSlope = "Undefined";
+
+        } else {
+
+            standardSlope = mod(
+                (Q[1] - P[1]) *
+                inverse(Q[0] - P[0], p), p
+            );
+
+            modifiedSlope = mod(
+                (Q[1] - P[1] + 1) *
+                (Q[0] - P[0]), p
+            );
+        }
+
+        // Group property tests
+        let R = P;
+        let negP = negate(P, p);
+
+        let standardClosure = isOnCurve(standard, p, a, b);
+        let modifiedClosure = isOnCurve(modified, p, a, b);
+
+        let standardCommutative =
+            samePoint(add(P, Q, p, a), add(Q, P, p, a));
+
+        let modifiedCommutative =
+            samePoint(modifiedAdd(P, Q, p, a),
+                      modifiedAdd(Q, P, p, a));
+
+        let standardAssociative =
+            samePoint(
+                add(add(P, Q, p, a), R, p, a),
+                add(P, add(Q, R, p, a), p, a)
+            );
+
+        let modifiedAssociative =
+            samePoint(
+                modifiedAdd(modifiedAdd(P, Q, p, a), R, p, a),
+                modifiedAdd(P, modifiedAdd(Q, R, p, a), p, a)
+            );
+
+        let standardIdentity = samePoint(add(P, null, p, a), P);
+        let modifiedIdentity = samePoint(modifiedAdd(P, null, p, a), P);
+
+        let standardInverse = add(P, negP, p, a) === null;
+        let modifiedInverse = modifiedAdd(P, negP, p, a) === null;
+
+        let rows = [
+            ["Slope Value", standardSlope, modifiedSlope],
+            ["Point P", point(P), point(P)],
+            ["Point Q", point(Q), point(Q)],
+            ["P + Q", point(standard), point(modified)],
+            ["Closure",
+                standardClosure ? "Satisfied" : "Not satisfied",
+                modifiedClosure ? "Satisfied" : "Not satisfied"],
+            ["Commutativity",
+                standardCommutative ? "Satisfied" : "Not satisfied",
+                modifiedCommutative ? "Satisfied" : "Not satisfied"],
+            ["Associativity",
+                standardAssociative ? "Satisfied" : "Not satisfied",
+                modifiedAssociative ? "Satisfied" : "Not satisfied"],
+            ["Identity",
+                standardIdentity ? "Satisfied" : "Not satisfied",
+                modifiedIdentity ? "Satisfied" : "Not satisfied"],
+            ["Inverse",
+                standardInverse ? "Satisfied" : "Not satisfied",
+                modifiedInverse ? "Satisfied" : "Not satisfied"]
+        ];
+
+        let html = `
+        <h3>Standard ECC vs Modified ECC</h3>
+
+        <p><b>Prime:</b> ${p}
+        &nbsp; <b>Curve:</b> y² = x³ + ${a}x + ${b}</p>
+
+        <p><b>P:</b> ${point(P)}
+        &nbsp; <b>Q:</b> ${point(Q)}</p>
+
+        <table>
+        <tr>
+            <th>Step</th>
+            <th>Standard ECC</th>
+            <th>Modified ECC</th>
+        </tr>
+        `;
+
+        rows.forEach(row => {
+            html += `
+            <tr>
+                <td><b>${row[0]}</b></td>
+                <td>${row[1]}</td>
+                <td>${row[2]}</td>
+            </tr>`;
+        });
+
+        html += `
+        </table>
+
+        <h3>Observation</h3>
+        <p class="note">
+        Standard ECC uses the original slope calculation.
+        Modified ECC uses the changed slope formula.
+        The resulting points and group properties are compared
+        to observe the effect of the modification.
+        </p>
+        `;
+
+        document.getElementById("outputA").innerHTML = html;
+
+    } catch(error) {
+
+        document.getElementById("outputA").textContent =
+            "Error: " + error.message;
+    }
+}
+
+
+// ======================================
+// PART B: ENCRYPTION AND DECRYPTION
+// ======================================
+
+function runPartB() {
+
+    try {
+
+        let p = Number(document.getElementById("pB").value);
+        let a = Number(document.getElementById("aB").value);
+        let b = Number(document.getElementById("bB").value);
+
+        let G = [
+            Number(document.getElementById("gx").value),
+            Number(document.getElementById("gy").value)
+        ];
+
+        let dB = Number(document.getElementById("dB").value);
+        let k = Number(document.getElementById("k").value);
+
+        let M = [
+            Number(document.getElementById("mx").value),
+            Number(document.getElementById("my").value)
+        ];
+
+        if (!isPrime(p)) {
+            throw new Error("Enter a valid prime number.");
+        }
+
+        if (!Number.isInteger(dB) || dB <= 0 ||
+            !Number.isInteger(k) || k <= 0) {
+            throw new Error("Keys must be positive integers.");
+        }
+
+        if (!isOnCurve(G, p, a, b)) {
+            throw new Error("Generator point is not on curve.");
+        }
+
+        if (!isOnCurve(M, p, a, b)) {
+            throw new Error("Message point is not on curve.");
+        }
+
+
+        // ----------------------------------
+        // STANDARD ECC
+        // ----------------------------------
+
+        let PB1 = multiply(dB, G, p, a, add);
+
+        let C11 = multiply(k, G, p, a, add);
+
+        let KPB1 = multiply(k, PB1, p, a, add);
+
+        let C21 = add(M, KPB1, p, a);
+
+        let D1 = multiply(dB, C11, p, a, add);
+
+        let DM1 = subtract(C21, D1, p, a, add);
+
+
+        // ----------------------------------
+        // MODIFIED ECC
+        // ----------------------------------
+
+        let PB2 = multiply(dB, G, p, a, modifiedAdd);
+
+        let C12 = multiply(k, G, p, a, modifiedAdd);
+
+        let KPB2 = multiply(k, PB2, p, a, modifiedAdd);
+
+        let C22 = modifiedAdd(M, KPB2, p, a);
+
+        let D2 = multiply(dB, C12, p, a, modifiedAdd);
+
+        // IMPORTANT:
+        // Use standard inverse-point subtraction
+        // to demonstrate the modified operation's
+        // failure to preserve the ECC group structure.
+
+        let DM2 = subtract(C22, D2, p, a, add);
+
+
+        // ----------------------------------
+        // VERIFICATION
+        // ----------------------------------
+
+        let standardSuccess = samePoint(DM1, M);
+        let modifiedSuccess = samePoint(DM2, M);
+
+
+        // ----------------------------------
+        // COMPARISON TABLE
+        // ----------------------------------
+
+        let rows = [
+            ["PB = dB × G", PB1, PB2],
+            ["C1 = k × G", C11, C12],
+            ["k × PB", KPB1, KPB2],
+            ["C2 = M + k × PB", C21, C22],
+            ["dB × C1", D1, D2],
+            ["Decrypted M", DM1, DM2]
+        ];
+
+        let html = `
+        <h3>Worked Example: dB = ${dB},
+        k = ${k}, M = ${point(M)}</h3>
+
+        <table>
+        <tr>
+            <th>Step</th>
+            <th>Standard ECC</th>
+            <th>Modified ECC</th>
+        </tr>
+        `;
+
+        rows.forEach((row, index) => {
+
+            let standardValue = point(row[1]);
+            let modifiedValue = point(row[2]);
+
+            if (index === 0) {
+
+                if (!isOnCurve(row[1], p, a, b)) {
+                    standardValue += " (not on curve)";
+                }
+
+                if (!isOnCurve(row[2], p, a, b)) {
+                    modifiedValue += " (not on curve)";
+                }
+            }
+
+            if (index === 5) {
+
+                standardValue += standardSuccess
+                    ? " - Matches M"
+                    : " - Does not match";
+
+                modifiedValue += modifiedSuccess
+                    ? " - Matches M"
+                    : " - Does not match";
+            }
+
+            html += `
+            <tr>
+                <td><b>${row[0]}</b></td>
+                <td>${standardValue}</td>
+                <td>${modifiedValue}</td>
+            </tr>
+            `;
+        });
+
+        html += `
+        </table>
+
+        <h3>Decryption Verification</h3>
+
+        <p class="${standardSuccess ? 'success' : 'failure'}">
+            Standard ECC:
+            ${standardSuccess
+                ? "Original message successfully recovered."
+                : "Decryption unsuccessful."}
+        </p>
+
+        <p class="${modifiedSuccess ? 'success' : 'failure'}">
+            Modified ECC:
+            ${modifiedSuccess
+                ? "Original message successfully recovered."
+                : "Original message not recovered."}
+        </p>
+
+        <h3>Observation</h3>
+
+        <p class="note">
+            Standard ECC follows the original elliptic curve
+            group operation and successfully recovers the
+            original message. The modified slope can produce
+            points outside the curve, causing the modified
+            encryption and decryption comparison to fail.
+        </p>
+        `;
+
+        document.getElementById("outputB").innerHTML = html;
+
+    } catch(error) {
+
+        document.getElementById("outputB").textContent =
+            "Error: " + error.message;
+    }
+}
+
+</script>
+
+</body>
+</html>
